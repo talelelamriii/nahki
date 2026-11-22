@@ -27,6 +27,11 @@ export class Confidentialite {
       detail: "Oubliée à la fermeture de l'onglet.",
     },
     {
+      quoi: "Suivi d'utilisation et phrases favorites",
+      ou: 'appareil',
+      detail: 'Les mots les plus touchés, pour la page Suivi. Remis à zéro quand vous le souhaitez.',
+    },
+    {
       quoi: 'Compte : adresse e-mail, prénom, mot de passe',
       ou: 'ligne',
       detail:

@@ -1,0 +1,127 @@
+<header class="haut">
+  <h1>Suivi</h1>
+  <p class="muted">
+    Ce que votre enfant dit le plus avec Nahki, depuis le
+    {{ usage.usage().depuis | date: 'd MMMM y' }}. Ces chiffres restent sur cet appareil :
+    montrez-les à l'orthophoniste si vous le souhaitez.
+  </p>
+</header>
+
+@if (!charge()) {
+  <div class="chiffres" aria-busy="true">
+    @for (i of [1, 2, 3]; track i) {
+      <div class="skeleton chiffre-squelette"></div>
+    }
+  </div>
+} @else {
+  <div class="chiffres apparition">
+    <div class="card chiffre">
+      <strong>{{ usage.totalTouches() }}</strong
+      ><span>pictos touchés</span>
+    </div>
+    <div class="card chiffre">
+      <strong>{{ usage.usage().phrasesLues }}</strong
+      ><span>phrases lues</span>
+    </div>
+    <div class="card chiffre">
+      <strong>{{ nombrePictosUtilises() }}</strong
+      ><span>pictos différents</span>
+    </div>
+  </div>
+
+  <div class="sections">
+    <section class="card section" aria-labelledby="titre-top">
+      <h2 id="titre-top">Les mots les plus utilisés</h2>
+      @if (top().length) {
+        <ol class="top">
+          @for (x of top(); track x.picto.id) {
+            <li class="top__ligne">
+              <app-picto-card [picto]="x.picto" taille="mini" [decorative]="true" />
+              <div class="top__barre-zone">
+                <span class="top__mot">{{ x.picto.mot }}</span>
+                <span
+                  class="top__barre"
+                  [style.width.%]="x.part"
+                  [style.background]="'var(--cat-' + x.picto.categorie + ')'"
+                ></span>
+              </div>
+              <span class="top__nombre">{{ x.touches }}</span>
+            </li>
+          }
+        </ol>
+      } @else {
+        <p class="muted">
+          Rien pour le moment. Les mots apparaîtront ici dès que l'enfant utilisera le tableau.
+        </p>
+      }
+    </section>
+
+    @if (parCategorie().length) {
+      <section class="card section" aria-labelledby="titre-cat">
+        <h2 id="titre-cat">Par catégorie</h2>
+        <div class="repartition" role="img" [attr.aria-label]="'Répartition : ' + resume()">
+          @for (c of parCategorie(); track c.categorie.id) {
+            <span
+              class="repartition__part"
+              [style.flex-grow]="c.touches"
+              [style.background]="c.categorie.couleur"
+            ></span>
+          }
+        </div>
+        <ul class="legende">
+          @for (c of parCategorie(); track c.categorie.id) {
+            <li>
+              <span class="legende__pastille" [style.background]="c.categorie.couleur"></span
+              >{{ c.categorie.libelle }} · {{ c.part }} %
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    <section class="card section" aria-labelledby="titre-phrases">
+      <h2 id="titre-phrases">Mes phrases</h2>
+      <p class="section__aide">
+        Sur le tableau, l'étoile ☆ de la barre garde la phrase en cours. Elle s'affiche alors
+        au-dessus des onglets, prête à être dite d'un seul toucher.
+      </p>
+      @for (ph of phrases(); track $index; let i = $index) {
+        <div class="phrase">
+          <div class="phrase__pictos">
+            @for (p of ph; track $index) {
+              <app-picto-card [picto]="p" taille="mini" [decorative]="true" />
+            }
+          </div>
+          <button
+            type="button"
+            class="btn btn--small btn--danger"
+            (click)="usage.supprimerFavori(i)"
+          >
+            Retirer
+          </button>
+        </div>
+      } @empty {
+        <p class="muted">Aucune phrase gardée pour le moment.</p>
+      }
+    </section>
+
+    <div class="actions">
+      @if (confirmer()) {
+        <span>Effacer tout le suivi ?</span>
+        <button type="button" class="btn btn--danger" (click)="reinitialiser()">
+          Oui, effacer
+        </button>
+        <button type="button" class="btn" (click)="confirmer.set(false)">Annuler</button>
+      } @else {
+        <button
+          type="button"
+          class="btn"
+          (click)="confirmer.set(true)"
+          [disabled]="!usage.totalTouches()"
+        >
+          Remettre le suivi à zéro
+        </button>
+      }
+    </div>
+  </div>
+}

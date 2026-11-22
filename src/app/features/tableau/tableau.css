@@ -33,3 +33,14 @@
 
 /* Cases vides affichées pendant le chargement des pictos */
 .case-squelette { aspect-ratio: 1; border-radius: var(--radius-lg); }
+
+/* Mes phrases : les phrases favorites, à dire d'un seul toucher */
+.mes-phrases { display: flex; gap: var(--space-2); overflow-x: auto; padding-bottom: 4px; }
+.mes-phrases__bouton {
+  display: flex; gap: 4px; flex: none; padding: 6px;
+  border: 2px solid var(--cat-manger); border-radius: var(--radius-md); background: var(--card); cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.15s ease;
+}
+.mes-phrases__bouton:hover { box-shadow: 0 3px 10px rgba(31, 42, 68, 0.15); }
+.mes-phrases__bouton:active { transform: scale(0.97); }
+.mes-phrases__bouton app-picto-card { pointer-events: none; }

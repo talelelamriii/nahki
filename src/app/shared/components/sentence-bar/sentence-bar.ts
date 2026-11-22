@@ -13,7 +13,10 @@ export class SentenceBar {
   readonly phrase = input.required<readonly Picto[]>();
   /** Index du mot en cours de lecture (-1 : aucun). */
   readonly lectureIndex = input(-1);
+  /** La phrase en cours fait partie des phrases favorites. */
+  readonly favori = input(false);
   readonly lire = output<void>();
   readonly effacer = output<void>();
   readonly toutEffacer = output<void>();
+  readonly basculerFavori = output<void>();
 }

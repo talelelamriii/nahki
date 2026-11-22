@@ -19,6 +19,7 @@ export class ParentLayout {
   protected readonly menu = [
     { url: 'mes-pictos', libelle: 'Mes pictos', icone: '▦' },
     { url: 'ajouter', libelle: 'Ajouter un picto', icone: '＋' },
+    { url: 'suivi', libelle: 'Suivi', icone: '▤' },
     { url: 'reglages', libelle: 'Réglages', icone: '⚙' },
     { url: 'sauvegarde', libelle: 'Sauvegarde', icone: '⇅' },
     { url: 'imprimer', libelle: 'Imprimer', icone: '⎙' },

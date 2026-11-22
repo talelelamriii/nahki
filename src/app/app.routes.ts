@@ -41,6 +41,7 @@ export const routes: Routes = [
       { path: '', pathMatch: 'full', redirectTo: 'mes-pictos' },
       { path: 'mes-pictos', title: 'Mes pictos – Nahki', loadComponent: () => import('./features/espace-parent/mes-pictos/mes-pictos').then((m) => m.MesPictos) },
       { path: 'ajouter', title: 'Ajouter un picto – Nahki', loadComponent: () => import('./features/espace-parent/ajouter-picto/ajouter-picto').then((m) => m.AjouterPicto) },
+      { path: 'suivi', title: 'Suivi – Nahki', loadComponent: () => import('./features/espace-parent/suivi/suivi').then((m) => m.Suivi) },
       { path: 'reglages', title: 'Réglages – Nahki', loadComponent: () => import('./features/espace-parent/reglages/reglages').then((m) => m.Reglages) },
       { path: 'sauvegarde', title: 'Sauvegarde – Nahki', loadComponent: () => import('./features/espace-parent/sauvegarde/sauvegarde').then((m) => m.Sauvegarde) },
       { path: 'imprimer', title: 'Imprimer – Nahki', loadComponent: () => import('./features/espace-parent/imprimer/imprimer').then((m) => m.Imprimer) },

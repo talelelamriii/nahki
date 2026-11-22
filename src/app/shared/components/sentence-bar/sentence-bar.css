@@ -20,6 +20,10 @@
   display: flex; align-items: center; justify-content: center;
   background: var(--play); color: var(--on-ink); cursor: pointer;
 }
+/* Étoile : phrase gardée dans « Mes phrases » */
+.outil--actif { border-color: var(--cat-manger); background: var(--pending-soft); color: var(--logo-ar); }
+.outil, .lire { transition: transform 0.1s ease, background-color 0.15s ease; }
+.outil:not(:disabled):active, .lire:not(:disabled):active { transform: scale(0.94); }
 .outil:disabled, .lire:disabled { opacity: 0.45; cursor: default; }
 
 @media (max-width: 600px) {

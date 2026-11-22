@@ -5,7 +5,21 @@
     (lire)="lire()"
     (effacer)="effacerDernier()"
     (toutEffacer)="toutEffacer()"
+    [favori]="phraseFavorite()"
+    (basculerFavori)="basculerFavori()"
   />
+
+  @if (mesPhrases().length) {
+    <div class="mes-phrases" role="group" aria-label="Mes phrases">
+      @for (ph of mesPhrases(); track $index) {
+        <button type="button" class="mes-phrases__bouton" (click)="direPhraseFavorite(ph)" [attr.aria-label]="'Dire : ' + ph.map(motDe).join(' ')">
+          @for (p of ph; track $index) {
+            <app-picto-card [picto]="p" taille="mini" [decorative]="true" />
+          }
+        </button>
+      }
+    </div>
+  }
 
   <app-category-tabs [active]="categorie()" (choisir)="categorie.set($event)" />
 
