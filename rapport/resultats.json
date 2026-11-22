@@ -1,0 +1,1543 @@
+{
+  "date": "2026-11-22T15:07:53.302Z",
+  "captures": [
+    {
+      "nom": "accueil",
+      "legende": "Accueil",
+      "url": "/"
+    },
+    {
+      "nom": "bibliotheque",
+      "legende": "Bibliothèque partagée",
+      "url": "/bibliotheque"
+    },
+    {
+      "nom": "connexion",
+      "legende": "Connexion",
+      "url": "/connexion"
+    },
+    {
+      "nom": "inscription",
+      "legende": "Inscription",
+      "url": "/inscription"
+    },
+    {
+      "nom": "aide",
+      "legende": "Aide",
+      "url": "/aide"
+    },
+    {
+      "nom": "a-propos",
+      "legende": "À propos",
+      "url": "/a-propos"
+    },
+    {
+      "nom": "confidentialite",
+      "legende": "Confidentialité",
+      "url": "/confidentialite"
+    },
+    {
+      "nom": "contact",
+      "legende": "Contact",
+      "url": "/contact"
+    },
+    {
+      "nom": "verrou",
+      "legende": "Verrou parent",
+      "url": "/parent/verrou"
+    },
+    {
+      "nom": "fiche",
+      "legende": "Fiche picto",
+      "url": "/bibliotheque/64554734-59b6-449b-ada0-a2aaaf1b922b"
+    },
+    {
+      "nom": "tableau",
+      "legende": "Tableau de l’enfant",
+      "url": "/tableau"
+    },
+    {
+      "nom": "tableau-phrase",
+      "legende": "Phrase composée de trois pictos",
+      "url": "/tableau"
+    },
+    {
+      "nom": "tableau-favori",
+      "legende": "Phrase gardée : étoile pleine et « Mes phrases »",
+      "url": "/tableau"
+    },
+    {
+      "nom": "mes-pictos",
+      "legende": "Mes pictos",
+      "url": "/parent/mes-pictos"
+    },
+    {
+      "nom": "ajouter",
+      "legende": "Ajouter un picto",
+      "url": "/parent/ajouter"
+    },
+    {
+      "nom": "suivi",
+      "legende": "Suivi d’utilisation (données de démonstration)",
+      "url": "/parent/suivi"
+    },
+    {
+      "nom": "reglages",
+      "legende": "Réglages",
+      "url": "/parent/reglages"
+    },
+    {
+      "nom": "reglages-grande",
+      "legende": "Grandes cases et mot arabe, aperçu en direct",
+      "url": "/parent/reglages"
+    },
+    {
+      "nom": "tableau-grand",
+      "legende": "Le tableau avec les réglages appliqués",
+      "url": "/tableau"
+    },
+    {
+      "nom": "sauvegarde",
+      "legende": "Sauvegarde",
+      "url": "/parent/sauvegarde"
+    },
+    {
+      "nom": "imprimer",
+      "legende": "Imprimer",
+      "url": "/parent/imprimer"
+    },
+    {
+      "nom": "imprimer-papier",
+      "legende": "Rendu à l’impression",
+      "url": "/parent/imprimer"
+    },
+    {
+      "nom": "squelette-tableau",
+      "legende": "Squelette du tableau",
+      "url": "/tableau"
+    },
+    {
+      "nom": "squelette-bibliotheque",
+      "legende": "Squelettes de la bibliothèque",
+      "url": "/bibliotheque"
+    },
+    {
+      "nom": "contact-erreurs",
+      "legende": "Erreurs signalées sous chaque champ",
+      "url": "/contact"
+    },
+    {
+      "nom": "focus",
+      "legende": "Focus visible au clavier",
+      "url": "/"
+    },
+    {
+      "nom": "m-accueil",
+      "legende": "Accueil",
+      "url": "/"
+    },
+    {
+      "nom": "m-menu",
+      "legende": "Menu burger ouvert",
+      "url": "/"
+    },
+    {
+      "nom": "m-tableau",
+      "legende": "Tableau",
+      "url": "/tableau"
+    },
+    {
+      "nom": "m-bibliotheque",
+      "legende": "Bibliothèque",
+      "url": "/bibliotheque"
+    },
+    {
+      "nom": "m-mes-pictos",
+      "legende": "Espace parent",
+      "url": "/parent/mes-pictos"
+    },
+    {
+      "nom": "m-suivi",
+      "legende": "Suivi",
+      "url": "/parent/suivi"
+    },
+    {
+      "nom": "t-tableau",
+      "legende": "Tableau sur tablette",
+      "url": "/tableau"
+    }
+  ],
+  "tests": [
+    {
+      "navigateur": "Chrome",
+      "largeur": 390,
+      "route": "/",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 390,
+      "route": "/tableau",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 390,
+      "route": "/bibliotheque",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 390,
+      "route": "/connexion",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 390,
+      "route": "/inscription",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 390,
+      "route": "/aide",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 390,
+      "route": "/a-propos",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 390,
+      "route": "/confidentialite",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 390,
+      "route": "/contact",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 390,
+      "route": "/parent/verrou",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 390,
+      "route": "/parent/mes-pictos",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 390,
+      "route": "/parent/ajouter",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 390,
+      "route": "/parent/suivi",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 390,
+      "route": "/parent/reglages",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 390,
+      "route": "/parent/sauvegarde",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 390,
+      "route": "/parent/imprimer",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 820,
+      "route": "/",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 820,
+      "route": "/tableau",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 820,
+      "route": "/bibliotheque",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 820,
+      "route": "/connexion",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 820,
+      "route": "/inscription",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 820,
+      "route": "/aide",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 820,
+      "route": "/a-propos",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 820,
+      "route": "/confidentialite",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 820,
+      "route": "/contact",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 820,
+      "route": "/parent/verrou",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 820,
+      "route": "/parent/mes-pictos",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 820,
+      "route": "/parent/ajouter",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 820,
+      "route": "/parent/suivi",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 820,
+      "route": "/parent/reglages",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 820,
+      "route": "/parent/sauvegarde",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 820,
+      "route": "/parent/imprimer",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 1440,
+      "route": "/",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 1440,
+      "route": "/tableau",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 1440,
+      "route": "/bibliotheque",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 1440,
+      "route": "/connexion",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 1440,
+      "route": "/inscription",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 1440,
+      "route": "/aide",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 1440,
+      "route": "/a-propos",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 1440,
+      "route": "/confidentialite",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 1440,
+      "route": "/contact",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 1440,
+      "route": "/parent/verrou",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 1440,
+      "route": "/parent/mes-pictos",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 1440,
+      "route": "/parent/ajouter",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 1440,
+      "route": "/parent/suivi",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 1440,
+      "route": "/parent/reglages",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 1440,
+      "route": "/parent/sauvegarde",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Chrome",
+      "largeur": 1440,
+      "route": "/parent/imprimer",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 390,
+      "route": "/",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 390,
+      "route": "/tableau",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 390,
+      "route": "/bibliotheque",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 390,
+      "route": "/connexion",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 390,
+      "route": "/inscription",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 390,
+      "route": "/aide",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 390,
+      "route": "/a-propos",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 390,
+      "route": "/confidentialite",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 390,
+      "route": "/contact",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 390,
+      "route": "/parent/verrou",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 390,
+      "route": "/parent/mes-pictos",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 390,
+      "route": "/parent/ajouter",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 390,
+      "route": "/parent/suivi",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 390,
+      "route": "/parent/reglages",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 390,
+      "route": "/parent/sauvegarde",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 390,
+      "route": "/parent/imprimer",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 820,
+      "route": "/",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 820,
+      "route": "/tableau",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 820,
+      "route": "/bibliotheque",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 820,
+      "route": "/connexion",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 820,
+      "route": "/inscription",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 820,
+      "route": "/aide",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 820,
+      "route": "/a-propos",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 820,
+      "route": "/confidentialite",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 820,
+      "route": "/contact",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 820,
+      "route": "/parent/verrou",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 820,
+      "route": "/parent/mes-pictos",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 820,
+      "route": "/parent/ajouter",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 820,
+      "route": "/parent/suivi",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 820,
+      "route": "/parent/reglages",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 820,
+      "route": "/parent/sauvegarde",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 820,
+      "route": "/parent/imprimer",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 1440,
+      "route": "/",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 1440,
+      "route": "/tableau",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 1440,
+      "route": "/bibliotheque",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 1440,
+      "route": "/connexion",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 1440,
+      "route": "/inscription",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 1440,
+      "route": "/aide",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 1440,
+      "route": "/a-propos",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 1440,
+      "route": "/confidentialite",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 1440,
+      "route": "/contact",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 1440,
+      "route": "/parent/verrou",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 1440,
+      "route": "/parent/mes-pictos",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 1440,
+      "route": "/parent/ajouter",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 1440,
+      "route": "/parent/suivi",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 1440,
+      "route": "/parent/reglages",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 1440,
+      "route": "/parent/sauvegarde",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    },
+    {
+      "navigateur": "Edge",
+      "largeur": 1440,
+      "route": "/parent/imprimer",
+      "statut": 200,
+      "debordement": 0,
+      "titre": true,
+      "erreurs": [],
+      "ok": true
+    }
+  ],
+  "lighthouse": [
+    {
+      "page": "accueil",
+      "appareil": "mobile",
+      "scores": {
+        "performance": 96,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 91,
+        "agentic-browsing": 50
+      },
+      "fcp": "0.8 s",
+      "lcp": "0.8 s",
+      "tbt": "220 ms",
+      "cls": "0.005",
+      "poids": 929368,
+      "aCorriger": [
+        "total-blocking-time: Total Blocking Time",
+        "max-potential-fid: Max Potential First Input Delay",
+        "interactive: Time to Interactive",
+        "unused-css-rules: Reduce unused CSS",
+        "unused-javascript: Reduce unused JavaScript",
+        "robots-txt: robots.txt is not valid",
+        "llms-txt: llms.txt does not follow recommendations",
+        "ard-schema: ARD manifest is invalid",
+        "document-latency-insight: Document request latency",
+        "forced-reflow-insight: Forced reflow",
+        "network-dependency-tree-insight: Network dependency tree"
+      ]
+    },
+    {
+      "page": "accueil",
+      "appareil": "ordinateur",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 91,
+        "agentic-browsing": 50
+      },
+      "fcp": "0.2 s",
+      "lcp": "0.2 s",
+      "tbt": "0 ms",
+      "cls": "0.002",
+      "poids": 928248,
+      "aCorriger": [
+        "unused-css-rules: Reduce unused CSS",
+        "unused-javascript: Reduce unused JavaScript",
+        "robots-txt: robots.txt is not valid",
+        "llms-txt: llms.txt does not follow recommendations",
+        "ard-schema: ARD manifest is invalid",
+        "document-latency-insight: Document request latency",
+        "forced-reflow-insight: Forced reflow",
+        "network-dependency-tree-insight: Network dependency tree"
+      ]
+    },
+    {
+      "page": "tableau",
+      "appareil": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 94,
+        "best-practices": 100,
+        "seo": 92,
+        "agentic-browsing": 50
+      },
+      "fcp": "0.8 s",
+      "lcp": "0.8 s",
+      "tbt": "40 ms",
+      "cls": "0.001",
+      "poids": 771471,
+      "aCorriger": [
+        "interactive: Time to Interactive",
+        "color-contrast: Background and foreground colors do not have a sufficient contrast ratio.",
+        "landmark-one-main: Document does not have a main landmark.",
+        "unused-javascript: Reduce unused JavaScript",
+        "robots-txt: robots.txt is not valid",
+        "llms-txt: llms.txt does not follow recommendations",
+        "ard-schema: ARD manifest is invalid",
+        "cache-insight: Use efficient cache lifetimes",
+        "document-latency-insight: Document request latency",
+        "image-delivery-insight: Improve image delivery",
+        "network-dependency-tree-insight: Network dependency tree"
+      ]
+    },
+    {
+      "page": "tableau",
+      "appareil": "ordinateur",
+      "scores": {
+        "performance": 97,
+        "accessibility": 98,
+        "best-practices": 100,
+        "seo": 92,
+        "agentic-browsing": 50
+      },
+      "fcp": "0.2 s",
+      "lcp": "1.2 s",
+      "tbt": "0 ms",
+      "cls": "0",
+      "poids": 758427,
+      "aCorriger": [
+        "largest-contentful-paint: Largest Contentful Paint",
+        "landmark-one-main: Document does not have a main landmark.",
+        "unused-javascript: Reduce unused JavaScript",
+        "robots-txt: robots.txt is not valid",
+        "llms-txt: llms.txt does not follow recommendations",
+        "ard-schema: ARD manifest is invalid",
+        "cache-insight: Use efficient cache lifetimes",
+        "document-latency-insight: Document request latency",
+        "image-delivery-insight: Improve image delivery",
+        "lcp-discovery-insight: LCP request discovery",
+        "network-dependency-tree-insight: Network dependency tree"
+      ]
+    },
+    {
+      "page": "bibliotheque",
+      "appareil": "mobile",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 92,
+        "agentic-browsing": 50
+      },
+      "fcp": "0.8 s",
+      "lcp": "0.8 s",
+      "tbt": "110 ms",
+      "cls": "0.031",
+      "poids": 759692,
+      "aCorriger": [
+        "interactive: Time to Interactive",
+        "unused-javascript: Reduce unused JavaScript",
+        "robots-txt: robots.txt is not valid",
+        "llms-txt: llms.txt does not follow recommendations",
+        "ard-schema: ARD manifest is invalid",
+        "cache-insight: Use efficient cache lifetimes",
+        "document-latency-insight: Document request latency",
+        "forced-reflow-insight: Forced reflow",
+        "image-delivery-insight: Improve image delivery",
+        "network-dependency-tree-insight: Network dependency tree"
+      ]
+    },
+    {
+      "page": "bibliotheque",
+      "appareil": "ordinateur",
+      "scores": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 92,
+        "agentic-browsing": 50
+      },
+      "fcp": "0.2 s",
+      "lcp": "1.3 s",
+      "tbt": "0 ms",
+      "cls": "0.001",
+      "poids": 759824,
+      "aCorriger": [
+        "largest-contentful-paint: Largest Contentful Paint",
+        "unused-javascript: Reduce unused JavaScript",
+        "robots-txt: robots.txt is not valid",
+        "llms-txt: llms.txt does not follow recommendations",
+        "ard-schema: ARD manifest is invalid",
+        "cache-insight: Use efficient cache lifetimes",
+        "document-latency-insight: Document request latency",
+        "image-delivery-insight: Improve image delivery",
+        "lcp-discovery-insight: LCP request discovery",
+        "network-dependency-tree-insight: Network dependency tree"
+      ]
+    },
+    {
+      "page": "aide",
+      "appareil": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 91,
+        "agentic-browsing": 50
+      },
+      "fcp": "0.8 s",
+      "lcp": "0.8 s",
+      "tbt": "70 ms",
+      "cls": "0.025",
+      "poids": 735994,
+      "aCorriger": [
+        "interactive: Time to Interactive",
+        "unused-javascript: Reduce unused JavaScript",
+        "robots-txt: robots.txt is not valid",
+        "llms-txt: llms.txt does not follow recommendations",
+        "ard-schema: ARD manifest is invalid",
+        "document-latency-insight: Document request latency",
+        "forced-reflow-insight: Forced reflow",
+        "network-dependency-tree-insight: Network dependency tree"
+      ]
+    },
+    {
+      "page": "aide",
+      "appareil": "ordinateur",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 91,
+        "agentic-browsing": 50
+      },
+      "fcp": "0.2 s",
+      "lcp": "0.2 s",
+      "tbt": "0 ms",
+      "cls": "0.001",
+      "poids": 735994,
+      "aCorriger": [
+        "unused-javascript: Reduce unused JavaScript",
+        "robots-txt: robots.txt is not valid",
+        "llms-txt: llms.txt does not follow recommendations",
+        "ard-schema: ARD manifest is invalid",
+        "document-latency-insight: Document request latency",
+        "network-dependency-tree-insight: Network dependency tree"
+      ]
+    }
+  ],
+  "build": {
+    "fichiers": [
+      {
+        "f": "chunk-57ncktUm.js",
+        "octets": 5928,
+        "gzip": 2583,
+        "initial": false
+      },
+      {
+        "f": "chunk-BDsy45zg.js",
+        "octets": 9532,
+        "gzip": 3776,
+        "initial": false
+      },
+      {
+        "f": "chunk-BGcEhS_z.js",
+        "octets": 48728,
+        "gzip": 11655,
+        "initial": false
+      },
+      {
+        "f": "chunk-BKIoVxpt.js",
+        "octets": 7866,
+        "gzip": 2888,
+        "initial": false
+      },
+      {
+        "f": "chunk-BKxeUycO.js",
+        "octets": 3308,
+        "gzip": 1431,
+        "initial": false
+      },
+      {
+        "f": "chunk-BP48vwOj.js",
+        "octets": 4778,
+        "gzip": 2183,
+        "initial": false
+      },
+      {
+        "f": "chunk-BUAaoCh9.js",
+        "octets": 7061,
+        "gzip": 2693,
+        "initial": false
+      },
+      {
+        "f": "chunk-buy_VFcl.js",
+        "octets": 1252,
+        "gzip": 666,
+        "initial": false
+      },
+      {
+        "f": "chunk-Bz-9JeI2.js",
+        "octets": 3764,
+        "gzip": 1566,
+        "initial": false
+      },
+      {
+        "f": "chunk-C-T8_qc8.js",
+        "octets": 155274,
+        "gzip": 51818,
+        "initial": true
+      },
+      {
+        "f": "chunk-C71rOPST.js",
+        "octets": 8128,
+        "gzip": 2739,
+        "initial": false
+      },
+      {
+        "f": "chunk-CA0SLSmU.js",
+        "octets": 9114,
+        "gzip": 3182,
+        "initial": false
+      },
+      {
+        "f": "chunk-CAwAi723.js",
+        "octets": 14836,
+        "gzip": 4815,
+        "initial": false
+      },
+      {
+        "f": "chunk-ClsWZxro.js",
+        "octets": 2793,
+        "gzip": 1222,
+        "initial": false
+      },
+      {
+        "f": "chunk-COhXncT2.js",
+        "octets": 671,
+        "gzip": 254,
+        "initial": false
+      },
+      {
+        "f": "chunk-CP4d4_St.js",
+        "octets": 9510,
+        "gzip": 3427,
+        "initial": false
+      },
+      {
+        "f": "chunk-D0TLNT_b.js",
+        "octets": 9838,
+        "gzip": 3418,
+        "initial": false
+      },
+      {
+        "f": "chunk-D6rNB3T4.js",
+        "octets": 9366,
+        "gzip": 3491,
+        "initial": false
+      },
+      {
+        "f": "chunk-DGE_SsaA.js",
+        "octets": 4180,
+        "gzip": 1960,
+        "initial": false
+      },
+      {
+        "f": "chunk-DhJ-mp_M.js",
+        "octets": 6265,
+        "gzip": 2669,
+        "initial": false
+      },
+      {
+        "f": "chunk-DIc9iG3m.js",
+        "octets": 1454,
+        "gzip": 710,
+        "initial": false
+      },
+      {
+        "f": "chunk-DKstDHqw.js",
+        "octets": 7110,
+        "gzip": 2758,
+        "initial": false
+      },
+      {
+        "f": "chunk-DqxeLpxh.js",
+        "octets": 6350,
+        "gzip": 2469,
+        "initial": false
+      },
+      {
+        "f": "chunk-D_FoNTap.js",
+        "octets": 4271,
+        "gzip": 1759,
+        "initial": false
+      },
+      {
+        "f": "chunk-D_rRJhSk.js",
+        "octets": 8358,
+        "gzip": 3259,
+        "initial": false
+      },
+      {
+        "f": "chunk-E-tyEmYO.js",
+        "octets": 5033,
+        "gzip": 2089,
+        "initial": false
+      },
+      {
+        "f": "chunk-xn77uFvM.js",
+        "octets": 4046,
+        "gzip": 1751,
+        "initial": false
+      },
+      {
+        "f": "chunk-y98qNE3-.js",
+        "octets": 12226,
+        "gzip": 4658,
+        "initial": false
+      },
+      {
+        "f": "chunk-_aPa8nMe.js",
+        "octets": 7291,
+        "gzip": 2709,
+        "initial": false
+      },
+      {
+        "f": "main-BQICA7ZI.js",
+        "octets": 368510,
+        "gzip": 100673,
+        "initial": true
+      },
+      {
+        "f": "styles-INHRMD27.css",
+        "octets": 6167,
+        "gzip": 2041,
+        "initial": true
+      }
+    ]
+  }
+}

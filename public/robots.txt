@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /parent/
+Disallow: /pro

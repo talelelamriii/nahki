@@ -13,5 +13,6 @@
 /* Smartphone : les onglets défilent sur une ligne */
 @media (max-width: 600px) {
   .onglets { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-  .onglet { flex: 0 0 auto; min-height: 44px; font-size: 17px; }
+  /* 19 px en gras : « grand texte » au sens du WCAG (contraste 3:1 suffisant sur les couleurs de catégorie) */
+  .onglet { flex: 0 0 auto; min-height: 44px; font-size: 19px; }
 }
