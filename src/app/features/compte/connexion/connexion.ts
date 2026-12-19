@@ -19,7 +19,8 @@ export class Connexion {
   protected readonly configure = inject(SupabaseService).configure;
 
   /** Page où revenir après la connexion (paramètre d'URL « suite »). */
-  readonly suite = input<string>('');
+  // Sans « ?suite= » dans l'adresse, le routeur donne undefined (et non la valeur par défaut)
+  readonly suite = input<string, string | undefined>('', { transform: (v) => v ?? '' });
 
   protected readonly form = inject(FormBuilder).nonNullable.group({
     email: ['', [Validators.required, Validators.email]],

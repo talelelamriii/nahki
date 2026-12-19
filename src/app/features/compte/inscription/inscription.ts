@@ -18,7 +18,8 @@ export class Inscription {
   private readonly toast = inject(ToastService);
   protected readonly configure = inject(SupabaseService).configure;
 
-  readonly suite = input<string>('');
+  // Sans « ?suite= » dans l'adresse, le routeur donne undefined (et non la valeur par défaut)
+  readonly suite = input<string, string | undefined>('', { transform: (v) => v ?? '' });
 
   protected readonly form = inject(FormBuilder).nonNullable.group({
     prenom: ['', [Validators.required, Validators.maxLength(40)]],

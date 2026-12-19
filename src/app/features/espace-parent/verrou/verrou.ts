@@ -20,7 +20,8 @@ export class Verrou {
   private readonly verrou = inject(ParentLockService);
 
   /** Page à ouvrir après le verrou (paramètre d'URL « suite »). */
-  readonly suite = input<string>('/parent/mes-pictos');
+  // Sans « ?suite= » dans l'adresse, le routeur donne undefined (et non la valeur par défaut)
+  readonly suite = input<string, string | undefined>('/parent/mes-pictos', { transform: (v) => v ?? '/parent/mes-pictos' });
 
   protected readonly formes = signal<Forme[]>(melanger(['cercle', 'triangle', 'carre', 'etoile']));
   protected readonly cible = signal<Forme>(this.formes()[Math.floor(Math.random() * 4)]);
