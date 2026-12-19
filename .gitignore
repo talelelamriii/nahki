@@ -45,3 +45,6 @@ Thumbs.db
 
 # Rapports Lighthouse (locaux)
 /lighthouse
+
+# Vidéo de démonstration (images, sons, MP4 générés)
+/scripts/demo/sortie/

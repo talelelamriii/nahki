@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Nahki – démonstration</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      body { width: 1920px; height: 1080px; overflow: hidden; background: #1f2a44; font-family: 'Segoe UI', system-ui, sans-serif; color: #1f2a44; }
+      #site { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; border: 0; background: #fff; }
+      #legende { position: absolute; left: 0; top: 810px; width: 1440px; height: 270px; padding: 30px 56px; color: #fff; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+      #etape { font-size: 20px; font-weight: 700; color: #f6b93b; text-transform: uppercase; letter-spacing: 0.08em; }
+      #texte { font-size: 29px; line-height: 1.4; }
+      #panneau { position: absolute; left: 1440px; top: 0; width: 480px; height: 1080px; background: #f1f4f9; padding: 26px 24px; display: flex; flex-direction: column; gap: 14px; }
+      .logo { font-size: 30px; font-weight: 800; }
+      .logo span { color: #e8604c; }
+      h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: #55607a; margin-top: 6px; }
+      #qui { font-size: 16px; background: #fff; border-radius: 10px; padding: 10px 12px; }
+      #reqs { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 7px; min-height: 452px; }
+      .req { background: #fff; border-radius: 10px; padding: 8px 12px; font-size: 15px; display: grid; grid-template-columns: auto 1fr auto; gap: 3px 10px; align-items: center; animation: entree 0.35s ease; }
+      .m { font-weight: 800; font-family: Consolas, monospace; font-size: 12.5px; padding: 2px 7px; border-radius: 5px; color: #fff; }
+      .GET { background: #3e7cb1; } .POST { background: #3ba272; } .PATCH, .PUT { background: #8e6ccf; } .DELETE { background: #e8604c; }
+      .svc { font-weight: 700; }
+      .st { font-family: Consolas, monospace; font-weight: 700; }
+      .ok { color: #3ba272; } .ko { color: #e8604c; }
+      .chemin { grid-column: 2 / 4; font-family: Consolas, monospace; font-size: 12px; color: #55607a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; font-size: 15px; }
+      th { background: #1f2a44; color: #fff; text-align: left; padding: 7px 10px; font-size: 13px; }
+      td { padding: 7px 10px; border-top: 1px solid #e3e8f0; }
+      tr.neuf td { animation: eclair 2.5s ease; font-weight: 700; }
+      .b { padding: 2px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+      .en_attente { background: #fdebc8; color: #8a5a00; } .publie { background: #d6f0e2; color: #1d6b45; } .refuse { background: #f9dad5; color: #9b2c1d; }
+      .note { font-size: 12.5px; color: #55607a; margin-top: 6px; }
+      .vide { color: #55607a; font-size: 15px; font-style: italic; }
+      .pile-bas { margin-top: auto; font-size: 14px; color: #55607a; }
+      #curseur { position: absolute; left: 720px; top: 405px; width: 30px; height: 30px; border-radius: 50%; background: rgba(232, 96, 76, 0.3); border: 3px solid #e8604c; transform: translate(-50%, -50%); transition: left 0.6s ease, top 0.6s ease; z-index: 9; pointer-events: none; }
+      #curseur.clic { animation: clic 0.4s ease; }
+      #titre { position: absolute; inset: 0; background: #1f2a44; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; z-index: 10; transition: opacity 0.7s; pointer-events: none; }
+      #titre.cache { opacity: 0; }
+      #titre h1 { font-size: 92px; }
+      #titre p { font-size: 32px; }
+      #titre .ar { color: #f6b93b; }
+      #titre .pile { font-size: 24px; color: #f6b93b; }
+      @keyframes entree { from { opacity: 0; transform: translateY(-6px); } }
+      @keyframes eclair { 0% { background: #fff3c4; } 100% { background: #fff; } }
+      @keyframes clic { 50% { transform: translate(-50%, -50%) scale(0.55); background: rgba(232, 96, 76, 0.7); } }
+    </style>
+  </head>
+  <body>
+    <iframe id="site" name="site" title="Site Nahki"></iframe>
+    <div id="legende"><div id="etape"></div><div id="texte"></div></div>
+
+    <aside id="panneau">
+      <div class="logo">Nahki <span>نحكي</span></div>
+      <div id="qui"><b>Connecté :</b> <span id="compte">personne (visiteur)</span></div>
+      <h2>Échanges front-end ↔ back-end</h2>
+      <ul id="reqs"><li class="vide">Aucun appel au back-end pour l'instant.</li></ul>
+      <h2>Base PostgreSQL · table pictos_partages</h2>
+      <div id="base"><p class="vide">Pas encore lue.</p></div>
+      <p class="pile-bas">Angular (SSR) · Supabase : Auth, PostgreSQL + RLS, Storage · API ARASAAC</p>
+    </aside>
+
+    <div id="curseur"></div>
+    <div id="titre">
+      <h1>Nahki <span class="ar">نحكي</span></h1>
+      <p>Démonstration : front-end, back-end et base de données</p>
+      <p class="pile">Angular · Supabase</p>
+    </div>
+
+    <script>
+      const $ = (s) => document.querySelector(s);
+      const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+      const MAX = 9;
+      let arasaac = null;
+
+      window.studio = {
+        legende(etape, texte) {
+          $('#etape').textContent = etape;
+          $('#texte').textContent = texte;
+        },
+        compte(t) {
+          $('#compte').textContent = t;
+        },
+        requete(r) {
+          const liste = $('#reqs');
+          liste.querySelector('.vide')?.remove();
+          const ok = r.st < 400;
+          // Les images ARASAAC sont regroupées sur une seule ligne
+          if (r.svc === 'API ARASAAC') {
+            if (arasaac && arasaac.isConnected) {
+              arasaac.dataset.n = +arasaac.dataset.n + 1;
+              arasaac.querySelector('.chemin').textContent = `${arasaac.dataset.n} requêtes (recherche + images des pictos)`;
+              return;
+            }
+          }
+          const li = document.createElement('li');
+          li.className = 'req';
+          li.innerHTML = `<span class="m ${esc(r.m)}">${esc(r.m)}</span><span class="svc">${esc(r.svc)}</span><span class="st ${ok ? 'ok' : 'ko'}">${esc(r.st)}</span><span class="chemin">${esc(r.chemin)}</span>`;
+          if (r.svc === 'API ARASAAC') {
+            li.dataset.n = 1;
+            arasaac = li;
+          }
+          liste.prepend(li);
+          while (liste.children.length > MAX) liste.lastElementChild.remove();
+        },
+        base(lignes, mot, connecte) {
+          const date = (d) => new Date(d).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+          const libelle = { en_attente: 'en attente', publie: 'publié', refuse: 'refusé' };
+          let premier = true;
+          const corps = lignes
+            .map((l) => {
+              const neuf = premier && l.mot === mot;
+              premier = false;
+              return `<tr class="${neuf ? 'neuf' : ''}"><td>${esc(l.mot)}</td><td><span class="b ${esc(l.statut)}">${esc(libelle[l.statut] ?? l.statut)}</span></td><td>${esc(date(l.cree_le))}</td></tr>`;
+            })
+            .join('');
+          $('#base').innerHTML =
+            `<table><tr><th>mot</th><th>statut</th><th>créé le</th></tr>${corps || '<tr><td colspan="3" class="vide">aucune ligne visible</td></tr>'}</table>` +
+            `<p class="note">Lu avec les droits ${connecte ? 'du compte connecté' : "d'un visiteur sans compte"} : les règles RLS filtrent les lignes.</p>`;
+        },
+        curseur(x, y) {
+          const c = $('#curseur');
+          c.style.left = x + 'px';
+          c.style.top = y + 'px';
+        },
+        clic() {
+          const c = $('#curseur');
+          c.classList.remove('clic');
+          void c.offsetWidth;
+          c.classList.add('clic');
+        },
+        titre(visible, html) {
+          if (html) $('#titre').innerHTML = html;
+          $('#titre').classList.toggle('cache', !visible);
+        },
+      };
+    </script>
+  </body>
+</html>
