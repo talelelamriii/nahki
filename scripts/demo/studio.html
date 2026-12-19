@@ -83,7 +83,7 @@
         requete(r) {
           const liste = $('#reqs');
           liste.querySelector('.vide')?.remove();
-          const ok = r.st < 400;
+          const ok = typeof r.st === 'number' && r.st < 400;
           // Les images ARASAAC sont regroupées sur une seule ligne
           if (r.svc === 'API ARASAAC') {
             if (arasaac && arasaac.isConnected) {

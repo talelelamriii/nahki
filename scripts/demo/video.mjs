@@ -25,7 +25,16 @@ import { join, resolve } from 'node:path';
 import puppeteer from 'puppeteer-core';
 import * as chromeLauncher from 'chrome-launcher';
 
-const PORT = 4173;
+async function portOccupe(port) {
+  try {
+    await fetch(`http://localhost:${port}`);
+    return true;
+  } catch {
+    return false;
+  }
+}
+let PORT = 4173;
+while (await portOccupe(PORT)) PORT++; // un ancien serveur encore ouvert ne gêne pas
 const BASE = `http://localhost:${PORT}`;
 const DOSSIER = resolve('scripts/demo/sortie');
 const IMAGES = join(DOSSIER, 'images');
@@ -135,15 +144,20 @@ const N = Object.fromEntries(Object.entries(T).map(([k, v]) => [k, narration(v)]
 if (!existsSync('dist/nahki/server/server.mjs')) throw new Error("Lancez d'abord : npm run build");
 const serveur = spawn(process.execPath, ['dist/nahki/server/server.mjs'], { env: { ...process.env, PORT: String(PORT) }, stdio: 'ignore' });
 process.on('exit', () => serveur.kill());
-for (let i = 0; i < 40; i++) {
+let pret = false;
+for (let i = 0; i < 120 && !pret; i++) {
   try {
-    if ((await fetch(BASE)).ok) break;
+    pret = (await fetch(BASE)).ok;
   } catch {
     /* pas encore prêt */
   }
-  await pause(250);
+  if (!pret) await pause(250);
 }
+if (!pret) throw new Error('Le serveur du site ne démarre pas. Relancez « npm run build » puis ce script.');
 log('Serveur prêt sur', BASE);
+if (existsSync('public/audio/pictos/nekol.mp3') && !existsSync('dist/nahki/browser/audio/pictos/nekol.mp3')) {
+  log('Attention : les voix ne sont pas dans le build. Arrêtez (Ctrl+C), lancez « npm run build », puis relancez.');
+}
 
 // ---------- Chrome ----------
 const chrome = chromeLauncher.Launcher.getInstallations()[0];
@@ -187,11 +201,22 @@ await page.evaluateOnNewDocument(() => {
   };
 });
 
+page.on('dialog', (d) => d.accept().catch(() => {}));
 const sons = [];
 const narrations = [];
+const journal = [];
+const noter = (ligne) => journal.push(`${new Date().toISOString().slice(11, 19)}  ${ligne}`);
 page.on('console', (m) => {
   const t = m.text();
   if (t.startsWith('__NAHKI_SON__')) sons.push(JSON.parse(t.slice(13)));
+  else if (m.type() === 'error' || m.type() === 'warn') noter(`console.${m.type()} : ${t}`);
+});
+page.on('pageerror', (e) => noter(`erreur JS : ${e.message}`));
+page.on('requestfailed', (r) => {
+  noter(`requête échouée : ${r.method()} ${r.url()} -> ${r.failure()?.errorText}`);
+  if (/supabase\.co/.test(r.url())) {
+    studio.requete({ m: r.method(), svc: 'Supabase', chemin: new URL(r.url()).pathname.slice(0, 110), st: 'échec' }).catch(() => {});
+  }
 });
 
 // ---------- Panneau : appels au back-end ----------
@@ -230,6 +255,7 @@ page.on('response', (r) => {
   } catch {
     /* tel quel */
   }
+  if (r.status() >= 400) noter(`réponse ${r.status()} : ${m} ${r.url()}`);
   studio.requete({ m, svc, chemin: chemin.slice(0, 110), st: r.status() }).catch(() => {});
 });
 
@@ -277,15 +303,59 @@ async function montrer(h) {
 async function cliquer(h, attente = 600) {
   await montrer(h);
   await studio.clic();
-  await h.click();
+  // Ce qui se trouve vraiment sous le curseur (diagnostic) ; puis clic direct sur l'élément
+  const dessous = await h.evaluate((e) => {
+    const r = e.getBoundingClientRect();
+    const x = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return x === e || e.contains(x) ? null : x ? `${x.tagName}.${x.className}` : 'rien';
+  });
+  if (dessous) noter(`clic : un autre élément est au-dessus du bouton (${dessous})`);
+  await h.evaluate((e) => {
+    e.focus?.();
+    e.click();
+  });
   await pause(attente);
 }
 
+// Tape un texte, puis vérifie qu'il est bien dans le champ : une page qui vient de se charger
+// (rendu serveur puis hydratation d'Angular) peut remettre le formulaire à zéro.
 async function taper(sel, texte, cache = false) {
-  const h = await el(sel);
-  await cliquer(h, 200);
-  await h.type(texte, { delay: cache ? 25 : 80 });
+  const valeur = () => site.$eval(sel, (e) => e.value).catch(() => null);
+  for (let essai = 1; essai <= 3; essai++) {
+    const h = await el(sel);
+    await montrer(h);
+    await studio.clic();
+    // Un vrai clic de souris : il donne le clavier au cadre du site, puis au champ
+    const b = await h.boundingBox();
+    if (b) await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+    await h.evaluate((e) => e.focus());
+    await remplir(h, '');
+    await h.type(texte, { delay: cache ? 25 : 80 });
+    await pause(400);
+    if ((await valeur()) === texte) return;
+    noter(`champ ${sel} : saisie au clavier perdue (essai ${essai})`);
+    await pause(800);
+  }
+  // Secours : on remplit le champ directement, comme le ferait le remplissage automatique du navigateur
+  await remplir(await el(sel), texte);
   await pause(300);
+  if ((await valeur()) !== texte) throw new Error(`Impossible de remplir le champ ${sel}`);
+  noter(`champ ${sel} : rempli directement`);
+}
+
+// Donne une valeur au champ et prévient Angular (événement « input »)
+function remplir(h, texte) {
+  return h.evaluate((e, t) => {
+    const proto = e instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    Object.getOwnPropertyDescriptor(proto, 'value').set.call(e, t);
+    e.dispatchEvent(new Event('input', { bubbles: true }));
+  }, texte);
+}
+
+// Ouvre une page directement et laisse Angular finir de s'installer
+async function ouvrir(chemin) {
+  await site.goto(`${BASE}${chemin}`, { waitUntil: 'networkidle2' });
+  await pause(1500);
 }
 
 const chemin = () => site.evaluate(() => location.pathname);
@@ -299,15 +369,31 @@ async function attendreChemin(test, timeout = 25000) {
 }
 
 async function connecter(c, qui) {
+  await el('input[type=email]');
+  await pause(500);
   await taper('input[type=email]', c.email);
   await taper('input[type=password]', c.mdp, true);
-  await cliquer(await el('button[type=submit]'), 300);
-  try {
-    await attendreChemin((p) => !p.startsWith('/connexion'));
-  } catch {
-    const msg = await site.$eval('.compte__erreur', (e) => e.textContent.trim()).catch(() => '');
-    throw new Error(`Connexion du compte ${qui} refusée. ${msg}`);
+  for (let essai = 1; essai <= 2; essai++) {
+    await cliquer(await el('button[type=submit]'), 300);
+    const issue = await site
+      .waitForFunction(
+        () => {
+          if (!location.pathname.startsWith('/connexion')) return 'ok';
+          const e = document.querySelector('.compte__erreur');
+          return e && e.textContent.trim() ? e.textContent.trim() : false;
+        },
+        { timeout: 30000 },
+      )
+      .then((h) => h.jsonValue())
+      .catch(() => 'pas de réponse de Supabase');
+    if (issue === 'ok') break;
+    noter(`connexion ${qui}, essai ${essai} : ${issue}`);
+    if (/incorrect|confirmez/i.test(issue) || essai === 2) {
+      throw new Error(`Connexion du compte ${qui} refusée : ${issue} Vérifiez l'e-mail et le mot de passe (et « Auto Confirm User » dans Supabase).`);
+    }
+    await pause(2000);
   }
+  await pause(800);
 }
 
 async function nomConnecte(role) {
@@ -316,9 +402,33 @@ async function nomConnecte(role) {
 }
 
 async function deconnecter() {
-  await cliquer(await el('summary.compte__nom'), 400);
-  await cliquer(await parTexte('.compte__menu button', 'Se déconnecter'), 1200);
+  try {
+    await cliquer(await el('summary.compte__nom', 8000), 400);
+    await cliquer(await parTexte('.compte__menu button', 'Se déconnecter', 8000), 1500);
+  } catch (e) {
+    noter(`déconnexion par le menu impossible (${e.message}) : session effacée`);
+  }
+  // Dans tous les cas, plus aucune session ne doit rester
+  const reste = await site.evaluate(() => Object.keys(localStorage).some((k) => k.endsWith('-auth-token')));
+  if (reste) {
+    await site.evaluate(() => Object.keys(localStorage).filter((k) => k.endsWith('-auth-token')).forEach((k) => localStorage.removeItem(k)));
+    await ouvrir('/');
+  }
   await studio.compte('personne (visiteur)');
+}
+
+// Une étape qui peut échouer sans arrêter la démo (simple mise en valeur)
+async function facultatif(nom, action) {
+  try {
+    await action();
+  } catch (e) {
+    noter(`${nom} ignoré : ${e.message}`);
+  }
+}
+
+// Une case du tableau par son mot ; à défaut, la première case de la catégorie
+async function caseDuTableau(mot) {
+  return (await site.$(`.grille button.case[aria-label="${mot}"]`)) ?? (await el('.grille button.case'));
 }
 
 // Lit la table avec les droits du compte connecté dans le site (mêmes règles RLS que le site).
@@ -350,7 +460,12 @@ async function scene(cle, etape, actions = async () => {}) {
   const debut = Date.now();
   await studio.legende(etape, T[cle]);
   if (n.fichier) narrations.push({ fichier: n.fichier, t: debut + 300 });
-  await actions();
+  try {
+    await actions();
+  } catch (e) {
+    e.message = `étape « ${etape} » : ${e.message}`;
+    throw e;
+  }
   const reste = debut + 300 + n.duree * 1000 + 800 - Date.now();
   if (reste > 0) await pause(reste);
   log('Scène terminée :', etape);
@@ -369,16 +484,17 @@ try {
 
   await scene('accueil', 'Accueil', async () => {
     await pause(1500);
-    await cliquer(await el('.hero a[href="/tableau"], a[href="/tableau"]'), 300);
+    const bouton = (await site.$('.hero a[href="/tableau"]')) ?? (await el('a[href="/tableau"]'));
+    await cliquer(bouton, 300);
     await el('.grille button.case');
   });
 
   await scene('tableau', "Le tableau de l'enfant", async () => {
     await pause(800);
     await cliquer(await parTexte('button.onglet', 'Actions'), 900);
-    await cliquer(await el('.grille button.case[aria-label="nheb"]'), 1500);
+    await cliquer(await caseDuTableau('nheb'), 1500);
     await cliquer(await parTexte('button.onglet', 'Manger'), 900);
-    await cliquer(await el('.grille button.case[aria-label="khobz"]'), 1500);
+    await cliquer(await caseDuTableau('khobz'), 1500);
     await cliquer(await el('button.lire'), 3500);
   });
 
@@ -387,15 +503,26 @@ try {
     const consigne = await (await el('.consigne')).evaluate((e) => e.textContent);
     await pause(1500);
     const forme = ['le rond', 'le triangle', 'le carré', "l'étoile"].find((n) => consigne.includes(n));
-    await cliquer(await el(`button.forme[aria-label="${forme}"]`), 300);
+    if (forme) await cliquer(await el(`button.forme[aria-label="${forme}"]`), 600);
+    for (let i = 0; i < 6 && !(await chemin()).startsWith('/parent/'); i++) {
+      const c = await site.$eval('.consigne', (e) => e.textContent).catch(() => '');
+      const f = ['le rond', 'le triangle', 'le carré', "l'étoile"].find((n) => c.includes(n));
+      if (f) await cliquer(await el(`button.forme[aria-label="${f}"]`), 600);
+    }
     await attendreChemin((p) => p.startsWith('/parent/'));
     await pause(1200);
   });
 
   await scene('ajouter', 'Ajouter un picto', async () => {
     await cliquer(await el('a[href="/parent/ajouter"]'), 600);
-    const fichier = await el('input[type=file]:not([capture])');
-    await fichier.uploadFile(photo);
+    for (let essai = 1; ; essai++) {
+      const fichier = await site.waitForSelector('input[type=file]:not([capture])', { timeout: 20000 });
+      await fichier.uploadFile(photo);
+      const ok = await site.waitForSelector('img.photo__image', { visible: true, timeout: 10000 }).then(() => true, () => false);
+      if (ok) break;
+      noter(`photo non chargée (essai ${essai})`);
+      if (essai >= 3) throw new Error("La photo du doudou n'a pas pu être ajoutée.");
+    }
     await pause(1500);
     await taper('input[formcontrolname="mot"]', 'doudou');
     await taper('input[formcontrolname="motAr"]', 'دودو');
@@ -416,25 +543,49 @@ try {
   });
 
   await scene('partage', 'Partage vers le back-end', async () => {
-    const ligne = await parTexte('li.ligne', 'doudou');
-    await cliquer(await ligne.$('.ligne__actions button.btn--small:not(.btn--danger)'), 300);
-    await parTexte('li.ligne', 'Envoyé');
+    for (let essai = 1; ; essai++) {
+      const ligne = await parTexte('li.ligne', 'doudou');
+      await cliquer(await ligne.$('.ligne__actions button.btn--small:not(.btn--danger)'), 300);
+      const resultat = await site
+        .waitForFunction(
+          () => {
+            const l = [...document.querySelectorAll('li.ligne')].find((e) => e.textContent.includes('doudou'));
+            if (l?.textContent.includes('Envoyé')) return 'ok';
+            const t = document.querySelector('.toast--erreur');
+            return t ? 'erreur : ' + t.textContent.trim() : false;
+          },
+          { timeout: 60000 },
+        )
+        .then((h) => h.jsonValue())
+        .catch(() => 'rien');
+      const etat = await site.evaluate(() => ({
+        bouton: [...document.querySelectorAll('li.ligne')].find((e) => e.textContent.includes('doudou'))?.querySelector('.ligne__actions')?.textContent.trim(),
+        page: location.pathname,
+        session: Object.keys(localStorage).some((k) => k.endsWith('-auth-token')),
+      }));
+      noter(`partage, essai ${essai} : ${resultat} ; ${JSON.stringify(etat)}`);
+      if (resultat === 'ok') break;
+      if (essai >= 2) throw new Error(`Le partage n'a pas abouti (${resultat}). Détails dans scripts/demo/sortie/journal.txt`);
+      await pause(2000);
+    }
     await pause(600);
     await lireBase('doudou');
   });
 
   await scene('propositions', 'Mes propositions', async () => {
-    await site.goto(`${BASE}/mes-propositions`, { waitUntil: 'networkidle2' });
+    await ouvrir('/mes-propositions');
     await el('.liste .ligne');
     await nomConnecte('parent');
-    await montrer(await parTexte('.liste .ligne', 'doudou'));
+    await facultatif('mise en valeur de la proposition', async () => montrer(await parTexte('.liste .ligne', 'doudou', 8000)));
   });
 
   await scene('pro', 'Espace orthophoniste', async () => {
     await deconnecter();
-    await site.goto(`${BASE}/connexion`, { waitUntil: 'networkidle2' });
+    await ouvrir('/connexion');
     await connecter(comptes.pro, 'pro');
-    await attendreChemin((p) => p.startsWith('/pro'));
+    if (!(await chemin()).startsWith('/pro')) {
+      throw new Error(`Le compte ${comptes.pro.email} n'a pas le rôle « pro » (il arrive sur ${await chemin()}). Lancez la requête SQL qui le passe en pro.`);
+    }
     await nomConnecte('orthophoniste');
     await el('article.fiche');
   });
@@ -443,17 +594,35 @@ try {
     const fiche = await parTexte('article.fiche', 'doudou');
     await montrer(fiche);
     await pause(1500);
-    await cliquer(await fiche.$('button.btn--primary'), 1500);
+    const avant = await site.$$eval('article.fiche', (l) => l.length);
+    await cliquer(await fiche.$('button.btn--primary'), 300);
+    const issue = await site
+      .waitForFunction(
+        (n) => {
+          if (document.querySelectorAll('article.fiche').length < n) return 'ok';
+          const t = document.querySelector('.toast--erreur');
+          return t ? t.textContent.trim() : false;
+        },
+        { timeout: 30000 },
+        avant,
+      )
+      .then((h) => h.jsonValue())
+      .catch(() => 'pas de réponse');
+    noter(`validation : ${issue}`);
+    if (issue !== 'ok') throw new Error(`La validation n'a pas abouti : ${issue}`);
+    await pause(1200);
     await lireBase('doudou');
   });
 
   await scene('bibliotheque', 'Bibliothèque partagée', async () => {
     await deconnecter();
-    await site.goto(`${BASE}/bibliotheque`, { waitUntil: 'networkidle2' });
-    await taper('input[type=search]', 'doudou');
-    const carte = await parTexte('article.carte', 'doudou');
-    await carte.evaluate((e) => (e.style.outline = '4px solid #E8604C'));
-    await montrer(carte);
+    await ouvrir('/bibliotheque');
+    await facultatif('recherche dans la bibliothèque', async () => {
+      await taper('input[type=search]', 'doudou');
+      const carte = await parTexte('article.carte', 'doudou', 15000);
+      await carte.evaluate((e) => (e.style.outline = '4px solid #E8604C'));
+      await montrer(carte);
+    });
     await lireBase('doudou');
   });
 
@@ -474,6 +643,7 @@ try {
 
 await cdp.send('Page.stopScreencast');
 const fin = Date.now();
+writeFileSync(join(DOSSIER, 'journal.txt'), journal.join('\n') + '\n');
 writeFileSync(
   join(DOSSIER, 'timeline.json'),
   JSON.stringify({ debut: debutVideo, fin, base: BASE, images, narrations, sons }, null, 1),
