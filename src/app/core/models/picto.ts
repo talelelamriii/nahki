@@ -16,6 +16,8 @@ export interface Picto {
   mot: string;
   /** Le même mot en arabe (facultatif). */
   motAr?: string;
+  /** Le mot arabe avec ses voyelles (tachkil), utilisé seulement pour la prononciation. */
+  motVoix?: string;
   categorie: CategorieId;
   /** URL d'une image (photo de la famille). */
   image?: string;

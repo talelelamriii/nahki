@@ -3,17 +3,20 @@ import { Picto } from '../models/picto';
 
 /**
  * Fait parler le tableau.
- * 1. Si le picto a un son enregistré (voix humaine en derja), on le joue.
- * 2. Sinon, solution de secours : la synthèse vocale du navigateur lit le mot arabe
- *    (ou, à défaut, le mot latin). Elle ne parle pas derja : il faut enregistrer les vrais sons.
+ * 1. Si le picto a un fichier audio (voix tunisienne générée par scripts/voix, ou voix
+ *    enregistrée par la famille), on le joue : la prononciation est la même sur tous les navigateurs.
+ * 2. Si le fichier manque ou ne se lit pas, solution de secours : la synthèse vocale du navigateur,
+ *    avec la meilleure voix arabe disponible et le mot écrit avec ses voyelles (motVoix).
  */
 @Injectable({ providedIn: 'root' })
 export class AudioService {
   private lecture?: HTMLAudioElement;
+  private voixPretes?: Promise<SpeechSynthesisVoice[]>;
 
-  dire(picto: Picto): Promise<void> {
+  async dire(picto: Picto): Promise<void> {
     this.arreter();
-    return picto.son ? this.jouer(picto.son) : this.synthese(picto);
+    if (picto.son && (await this.jouer(picto.son))) return;
+    await this.synthese(picto);
   }
 
   /** Lit les pictos les uns après les autres ; `surMot` signale le mot en cours (pour le surligner). */
@@ -28,32 +31,60 @@ export class AudioService {
   arreter(): void {
     this.lecture?.pause();
     this.lecture = undefined;
-    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) speechSynthesis.cancel();
   }
 
-  private jouer(url: string): Promise<void> {
+  /** Joue un fichier audio. Renvoie false s'il n'a pas pu être lu (fichier absent, format refusé…). */
+  private jouer(url: string): Promise<boolean> {
     return new Promise((resolve) => {
       const audio = new Audio(url);
       this.lecture = audio;
-      audio.onended = () => resolve();
-      audio.onerror = () => resolve();
-      audio.play().catch(() => resolve());
+      audio.onended = () => resolve(true);
+      audio.onerror = () => resolve(false);
+      audio.play().catch((e: unknown) => resolve(e instanceof DOMException && e.name === 'AbortError'));
     });
   }
 
-  private synthese(picto: Picto): Promise<void> {
-    if (!('speechSynthesis' in window)) return Promise.resolve();
+  /** Chrome charge la liste des voix après coup : on attend l'événement « voiceschanged » (1,5 s maximum). */
+  private voix(): Promise<SpeechSynthesisVoice[]> {
+    this.voixPretes ??= new Promise((resolve) => {
+      const liste = speechSynthesis.getVoices();
+      if (liste.length) return resolve(liste);
+      const fin = () => resolve(speechSynthesis.getVoices());
+      speechSynthesis.addEventListener('voiceschanged', fin, { once: true });
+      setTimeout(fin, 1500);
+    });
+    return this.voixPretes;
+  }
+
+  /** Meilleure voix arabe : tunisienne, puis maghrébine, puis voix « naturelle », puis n'importe laquelle. */
+  private meilleureVoixArabe(liste: SpeechSynthesisVoice[]): SpeechSynthesisVoice | undefined {
+    const arabes = liste.filter((v) => v.lang.toLowerCase().startsWith('ar'));
+    const score = (v: SpeechSynthesisVoice) => {
+      const lang = v.lang.toLowerCase();
+      let s = 0;
+      if (lang === 'ar-tn') s += 100;
+      else if (['ar-dz', 'ar-ma', 'ar-ly'].includes(lang)) s += 50;
+      if (/natural|online|neural|google/i.test(v.name)) s += 20;
+      return s;
+    };
+    return arabes.sort((a, b) => score(b) - score(a))[0];
+  }
+
+  private async synthese(picto: Picto): Promise<void> {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    const voixArabe = this.meilleureVoixArabe(await this.voix());
+    const texteArabe = picto.motVoix || picto.motAr;
+    const enArabe = !!texteArabe && !!voixArabe;
+    const enonce = new SpeechSynthesisUtterance(enArabe ? texteArabe : picto.mot);
+    enonce.lang = enArabe ? voixArabe!.lang : 'fr-FR';
+    if (enArabe) enonce.voice = voixArabe!;
+    enonce.rate = 0.85;
     return new Promise((resolve) => {
-      const voixArabe = speechSynthesis.getVoices().find((v) => v.lang.startsWith('ar'));
-      const enArabe = !!picto.motAr && !!voixArabe;
-      const enonce = new SpeechSynthesisUtterance(enArabe ? picto.motAr : picto.mot);
-      enonce.lang = enArabe ? voixArabe!.lang : 'fr-FR';
-      if (enArabe) enonce.voice = voixArabe!;
-      enonce.rate = 0.85;
       enonce.onend = () => resolve();
       enonce.onerror = () => resolve();
       // Sécurité : certains navigateurs ne déclenchent jamais « onend »
-      setTimeout(resolve, 2500);
+      setTimeout(resolve, 4000);
       speechSynthesis.speak(enonce);
     });
   }
