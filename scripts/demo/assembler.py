@@ -34,7 +34,7 @@ with liste.open("w", encoding="utf-8") as f:
 clips = []
 for n in tl["narrations"]:
     p = SORTIE / n["fichier"]
-    if p.exists():
+    if p.exists() and p.stat().st_size > 0:  # un fichier vide = génération ratée
         clips.append((p, n["t"] - t0, 1.0))
 for s in tl["sons"]:
     u = urlparse(s["src"])

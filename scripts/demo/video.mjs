@@ -20,7 +20,7 @@
  */
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import puppeteer from 'puppeteer-core';
 import * as chromeLauncher from 'chrome-launcher';
@@ -124,10 +124,11 @@ function narration(texte) {
   const srt = join(NARRATION, `${nom}.srt`);
   const estimation = Math.max(3, texte.length / 14);
   if (!PY) return { fichier: null, duree: estimation };
-  if (!existsSync(mp3) || !existsSync(srt)) {
+  const vide = (p) => !existsSync(p) || statSync(p).size === 0; // un fichier vide = génération ratée
+  if (vide(mp3) || vide(srt)) {
     spawnSync(PY, ['-m', 'edge_tts', '--voice', 'fr-FR-DeniseNeural', '--rate=+5%', '--text', texte, '--write-media', mp3, '--write-subtitles', srt], { stdio: 'ignore' });
   }
-  if (!existsSync(mp3)) return { fichier: null, duree: estimation };
+  if (vide(mp3)) return { fichier: null, duree: estimation };
   let duree = estimation;
   try {
     const temps = [...readFileSync(srt, 'utf8').matchAll(/(\d+):(\d+):(\d+)[,.](\d+)/g)].map((m) => +m[1] * 3600 + +m[2] * 60 + +m[3] + +`0.${m[4]}`);
